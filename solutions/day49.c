@@ -1,0 +1,12 @@
+#include <stdio.h>
+#include <stdlib.h>
+struct Node{int data;struct Node *left,*right;};
+struct Node* newNode(int d){struct Node *n=malloc(sizeof(struct Node));n->data=d;n->left=n->right=NULL;return n;}
+struct Node* insert(struct Node *r,int d){if(!r)return newNode(d);if(d<r->data)r->left=insert(r->left,d);else if(d>r->data)r->right=insert(r->right,d);return r;}
+void inorder(struct Node *r){if(r){inorder(r->left);printf("%d ",r->data);inorder(r->right);}}
+int main(){
+    struct Node *root=NULL;
+    int v[]={5,3,7,1,4,6,8};
+    for(int i=0;i<7;i++)root=insert(root,v[i]);
+    inorder(root);printf("\n");return 0;
+}
